@@ -1,4 +1,4 @@
-const CACHE_NAME = "neon-block-jump-by-ljv-v11";
+const CACHE_NAME = "neon-block-jump-by-ljv-v12";
 const ASSETS = [
   "./",
   "./index.html",
@@ -25,5 +25,5 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request)));
+  event.respondWith(caches.open(CACHE_NAME).then(cache => cache.match(event.request)).then((cached) => cached || fetch(event.request)));
 });
